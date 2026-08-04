@@ -1,0 +1,45 @@
+<h2>{{ id() ? 'Edit' : 'New' }} Product</h2>
+
+@if (errorMessage()) {
+  <p>{{ errorMessage() }}</p>
+}
+
+<form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+  <label>
+    Name
+    <input formControlName="name" />
+    @if (productForm.controls.name.invalid && productForm.controls.name.touched) {
+      <span>Name is required.</span>
+    }
+  </label>
+
+  <label>
+    SKU
+    <input formControlName="sku" />
+    @if (productForm.controls.sku.touched) {
+      @if (productForm.controls.sku.errors?.['required']) {
+        <span>SKU is required.</span>
+      } @else if (productForm.controls.sku.errors?.['skuFormat']) {
+        <span>SKU must be two uppercase letters, a dash, and digits — e.g. KB-100.</span>
+      }
+    }
+  </label>
+
+  <label>
+    Price
+    <input type="number" formControlName="price" />
+    @if (productForm.controls.price.invalid && productForm.controls.price.touched) {
+      <span>Price must be at least 0.01.</span>
+    }
+  </label>
+
+  <button type="submit" [disabled]="productForm.invalid || submitting()">
+    {{ submitting() ? 'Saving...' : 'Save' }}
+  </button>
+</form>
+
+@if (id()) {
+  <a [routerLink]="['/products', id()]">← Back to product</a>
+} @else {
+  <a routerLink="/">← Back to list</a>
+}

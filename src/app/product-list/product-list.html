@@ -1,0 +1,14 @@
+<h1>Product Catalog</h1>
+<a routerLink="/products/new">+ New Product</a>
+
+@if (loading()) {
+  <p>Loading products...</p>
+} @else if (errorMessage()) {
+  <p>{{ errorMessage() }}</p>
+} @else {
+  @for (product of products(); track product.id) {
+    <a [routerLink]="['/products', product.id]">
+      <app-product-card [name]="product.name" [price]="product.price" />
+    </a>
+  }
+}
